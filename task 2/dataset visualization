@@ -1,0 +1,58 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Dataset
+df = pd.read_csv("iris.csv")
+
+# 1. Species Distribution
+plt.figure(figsize=(6,4))
+sns.countplot(x='species', data=df)
+plt.title("Species Distribution")
+plt.show()
+
+# 2. Sepal Length Distribution
+plt.figure(figsize=(6,4))
+sns.histplot(df['sepal_length'], bins=15, kde=True)
+plt.title("Sepal Length Distribution")
+plt.show()
+
+# 3. Petal Length Distribution
+plt.figure(figsize=(6,4))
+sns.histplot(df['petal_length'], bins=15, kde=True)
+plt.title("Petal Length Distribution")
+plt.show()
+
+# 4. Scatter Plot - Relationship
+plt.figure(figsize=(6,4))
+sns.scatterplot(
+    x='sepal_length',
+    y='petal_length',
+    hue='species',
+    data=df
+)
+plt.title("Sepal Length vs Petal Length")
+plt.show()
+
+# 5. Box Plot
+plt.figure(figsize=(8,5))
+sns.boxplot(data=df.iloc[:,0:4])
+plt.title("Box Plot of Iris Features")
+plt.show()
+
+# 6. Pair Plot
+sns.pairplot(df, hue='species')
+plt.show()
+
+# 7. Correlation Heatmap
+plt.figure(figsize=(8,6))
+corr = df.iloc[:,0:4].corr()
+
+sns.heatmap(
+    corr,
+    annot=True,
+    cmap='coolwarm'
+)
+
+plt.title("Correlation Heatmap")
+plt.show()

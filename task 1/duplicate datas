@@ -1,0 +1,7 @@
+import pandas as pd
+
+df = pd.read_csv("churn-bigml-20.csv")
+
+duplicate_count = df.duplicated().sum()
+
+print("Duplicate Records:", duplicate_count)

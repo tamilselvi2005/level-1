@@ -1,0 +1,27 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Dataset
+df = pd.read_csv("iris.csv")
+
+# 1. Species Distribution
+
+plt.figure(figsize=(6,4))
+sns.countplot(x='species', data=df)
+plt.title("Species Distribution")
+plt.show()
+
+# 2. Sepal Length Distribution
+
+plt.figure(figsize=(6,4))
+sns.histplot(df['sepal_length'], bins=15, kde=True)
+plt.title("Sepal Length Distribution")
+plt.show()
+
+# 3. Petal Length Distribution
+
+plt.figure(figsize=(6,4))
+sns.histplot(df['petal_length'], bins=15, kde=True)
+plt.title("Petal Length Distribution")
+plt.show()
